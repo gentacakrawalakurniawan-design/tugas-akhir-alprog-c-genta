@@ -12,10 +12,10 @@ Dari hasil pengamatan saya sendiri saya mendapati bahwa banyak teman terdekat sa
 ## 4. Solusi dan manfaat
 Lost and Found UPI adalah suatu program terminal berbahasa C untuk mencatat laporan baran yang hilang dan barang temuan. Pengguna dapat menambah laporan, menampilkan semua laporan, mencari barang berdasarkan ID, mengurutkan laporan berdasarkan nama, melihat rekap jumlah per status, dan menandai barang yang sudah dikembalikan. Manfaatnya, pengguna bisa melihat status barang dengan cepat, dan bisa mengetahui berapa barang yang belum selesai.
 
-## Batasan
+## 6. Batasan
 Program hanya bisa dijalankan di terminal, jadi tidak ada tampilan grafis yang memudahkan pengguna memilih menu. Semua laporan disimpan sementara di memori, sehingga begitu program ditutup, seluruh data akan hilang. Kapasitasnya dibatasi 20 laporan, dan tidak ada fitur login, unggah foto barang, atau pengiriman notifikasi kepada pemilik barang. Pengecekan tanggal hanya memastikan format DD-MM-YYYY, belum memastikan apakah tanggal tersebut benar-benar ada di kalender.
 
-## Rencana data, sorting,dan seaching
+## 7.Rencana data, sorting,dan seaching
 
 - Data: Array of struct Barang berkapasitas 20, dengan atribut ID, nama barang, lokasi, tanggal, dan status (1 = hilang, 2 = ditemukan, 3 = sudah dikembalikan). Disediakan 5 data contoh yang sudah dianonimkan untuk demonstrasi.
 
