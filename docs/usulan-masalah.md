@@ -3,7 +3,7 @@
 ## 1. Konteks dan pengguna
 Program ini ditunjukan bagi mahasiswa ataupun masyarakat di lingkungan kampus  UPI Purwakarta, Khususnya di perpustakaan, lab komputer, ruang kelas, dan kantin yang berhubungan dengan barang hilang dan barang temuan. pengguna utamanya adalah mahasiswa yang suka teledor atau lupa ketika ia membawa suatu barang dan masyarakat UPI atau mahasiswa yang menemukan dan mencatat barang tersebut
 
-## Masalah dan cara saat ini
+## 2. Masalah dan cara saat ini
 Barang yang hilang di kampus terkadang sering sulit kembali ke pemiliknya karena laporan barang hilang dan temuan tersebar di grub chat dan terkadang hanya di ingat oleh orang yang melihatnya. Selama ini pencatatan dilakukan secara manual dan tidak terpusat, Sehingga pemilik dan penemu barang sulit saling terhubung. Tidak ada cara mudah untuk melihat daftar barang yang belum dikembalikan atau mencari satu laporan secara cepat
 
 ## 3. Bukti empathize
