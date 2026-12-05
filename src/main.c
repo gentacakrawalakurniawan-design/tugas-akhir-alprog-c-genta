@@ -1,247 +1,258 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 
-#define MAX      20
-#define PANJANG  50
-#define ID_AWAL  1001
+enum {
+    MAX     = 20,
+    PANJANG = 50
+};
 
-/* Data disimpan dengan array paralel: indeks yang sama di semua array = satu laporan.
-   status: 1 = hilang, 2 = ditemukan, 3 = sudah dikembalikan */
-int  id[MAX]              = {1001, 1002, 1003, 1004, 1005};
-char nama[MAX][PANJANG]   = {"Dompet Hitam", "Botol Minum", "Charger Laptop", "Payung Biru", "Flashdisk"};
-char lokasi[MAX][PANJANG] = {"Perpustakaan", "Lab Komputer", "Ruang Kelas", "Kantin", "Laboratorium"};
-char tanggal[MAX][11]     = {"01-12-2026", "01-12-2026", "30-11-2026", "29-11-2026", "01-12-2026"};
-int  status[MAX]          = {1, 2, 1, 3, 2};
-int  jumlah = 5;   /* ubah ke 0 untuk menguji kondisi belum ada data */
+int  id[MAX];
+char nama[MAX][PANJANG];
+char lokasi[MAX][PANJANG];
+char tanggal[MAX][11];
+int  status[MAX];
+int  jumlah = 0;
+void isiDataContoh(int *jumlah);
+int bacaBaris(const char *pesan, char *tujuan, int ukuran);
+int bacaAngka(const char *pesan, int min, int max);
+int validasiTanggal(const char *t);
+char *namaStatus(int s);
+void cetakTabel(const int *urut);
+void tambahLaporan(void);
+void tampilkanSemua(void);
+int cariIndex(int cari);
+void cariLaporan(void);
+void urutkanNama(void);
+void rekapData(void);
+void tandaiKembali(void);
 
-/* ================= INPUT ================= */
+int main() {
+    int pilihan = 0;
 
-void buang_sisa_baris(void) {
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF)
-        ;
-}
+    isiDataContoh(&jumlah);
 
-/* Membaca teks. Mengembalikan 0 jika kosong. */
-int baca_teks(const char *pesan, char *tujuan, int ukuran) {
-    printf("%s", pesan);
-    tujuan[0] = '\0';
-    fgets(tujuan, ukuran, stdin);
-    if (strchr(tujuan, '\n') == NULL)
-        buang_sisa_baris();
-    tujuan[strcspn(tujuan, "\n")] = '\0';
-    return strlen(tujuan) > 0;
-}
+    do {
+        printf("\n===== LOST AND FOUND UPI =====\n");
+        printf("1. Laporkan barang\n2. Tampilkan semua\n3. Cari berdasarkan ID\n");
+        printf("4. Urutkan berdasarkan nama\n5. Rekap data\n6. Tandai dikembalikan\n7. Keluar\n");
+        pilihan = bacaAngka("Pilih menu (1-7): ", 1, 7);
 
-/* Membaca bilangan bulat dalam rentang min..max */
-int baca_angka(const char *pesan, int min, int max) {
-    int x;
-    while (1) {
-        printf("%s", pesan);
-        if (scanf("%d", &x) != 1) {
-            if (feof(stdin)) {
-                printf("\nInput berakhir. Program ditutup.\n");
-                exit(0);
-            }
-            printf("  [!] Masukkan angka, bukan huruf.\n");
-            buang_sisa_baris();
-            continue;
+        if (pilihan == 1) {
+            tambahLaporan();
+        } else if (pilihan == 2) {
+            tampilkanSemua();
+        } else if (pilihan == 3) {
+            cariLaporan();
+        } else if (pilihan == 4) {
+            urutkanNama();
+        } else if (pilihan == 5) {
+            rekapData();
+        } else if (pilihan == 6) {
+            tandaiKembali();
+        } else if (pilihan == 7) {
+            printf("Terima kasih!\n");
         }
-        buang_sisa_baris();
-        if (x < min || x > max)
-            printf("  [!] Nilai harus antara %d dan %d.\n", min, max);
-        else
-            return x;
+    } while (pilihan != 7);
+
+    return 0;
+}
+
+void isiDataContoh(int *jumlah) {
+    id[0] = 1001;
+    strcpy(nama[0], "Dompet Hitam");
+    strcpy(lokasi[0], "Perpustakaan");
+    strcpy(tanggal[0], "01-12-2026");
+    status[0] = 1;
+
+    id[1] = 1002;
+    strcpy(nama[1], "Botol Minum");
+    strcpy(lokasi[1], "Lab Komputer");
+    strcpy(tanggal[1], "01-12-2026");
+    status[1] = 2;
+
+    id[2] = 1003;
+    strcpy(nama[2], "Charger Laptop");
+    strcpy(lokasi[2], "Ruang Kelas");
+    strcpy(tanggal[2], "30-11-2026");
+    status[2] = 1;
+
+    id[3] = 1004;
+    strcpy(nama[3], "Payung Biru");
+    strcpy(lokasi[3], "Kantin");
+    strcpy(tanggal[3], "29-11-2026");
+    status[3] = 3;
+
+    id[4] = 1005;
+    strcpy(nama[4], "Flashdisk");
+    strcpy(lokasi[4], "Laboratorium");
+    strcpy(tanggal[4], "01-12-2026");
+    status[4] = 2;
+
+    *jumlah = 5;
+}
+
+int bacaBaris(const char *pesan, char *tujuan, int ukuran) {
+    char buf[128];
+    int c;
+    printf("%s", pesan);
+    fgets(buf, sizeof buf, stdin);
+    if (!strchr(buf, '\n'))
+        while ((c = getchar()) != '\n' && c != EOF);
+    buf[strcspn(buf, "\n")] = '\0';
+    strncpy(tujuan, buf, ukuran - 1);
+    tujuan[ukuran - 1] = '\0';
+    return strlen(tujuan);
+}
+
+int bacaAngka(const char *pesan, int min, int max) {
+    char buf[64], *akhir;
+    long x;
+    while (1) {
+        bacaBaris(pesan, buf, sizeof buf);
+        x = strtol(buf, &akhir, 10);
+        if (buf[0] != '\0' && *akhir == '\0' && x >= min && x <= max)
+            return (int)x;
+        printf("  [!] Masukkan angka %d sampai %d.\n", min, max);
     }
 }
 
-/* ================= TAMPILAN ================= */
+int validasiTanggal(const char *t) {
+    static const int hari[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    int i, d, m, y;
 
-char *nama_status(int s) {
+    if (strlen(t) != 10 || t[2] != '-' || t[5] != '-')
+        return 0;
+    for (i = 0; i < 10; i++)
+        if (i != 2 && i != 5 && !isdigit((unsigned char)t[i]))
+            return 0;
+
+    d = atoi(t);
+    m = atoi(t + 3);
+    y = atoi(t + 6);
+    if (m < 1 || m > 12)
+        return 0;
+    if (m == 2 && ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0))
+        return d >= 1 && d <= 29;
+    return d >= 1 && d <= hari[m - 1];
+}
+
+char *namaStatus(int s) {
     if (s == 1) return "Hilang";
     if (s == 2) return "Ditemukan";
     return "Sudah dikembalikan";
 }
 
-void cetak_header(void) {
+void cetakTabel(const int *urut) {
+    int i;
     printf("%-6s %-20s %-16s %-11s %s\n", "ID", "Nama", "Lokasi", "Tanggal", "Status");
-}
-
-void cetak_baris(int i) {
-    printf("%-6d %-20s %-16s %-11s %s\n",
-           id[i], nama[i], lokasi[i], tanggal[i], nama_status(status[i]));
-}
-
-void tampilkan_menu(void) {
-    printf("\n===== LOST AND FOUND UPI =====\n");
-    printf("1. Laporkan barang\n");
-    printf("2. Tampilkan semua laporan\n");
-    printf("3. Cari barang berdasarkan ID\n");
-    printf("4. Urutkan berdasarkan nama\n");
-    printf("5. Rekap data\n");
-    printf("6. Tandai sudah dikembalikan\n");
-    printf("7. Keluar\n");
-}
-
-/* ================= FITUR ================= */
-
-void tampilkan_semua(void) {
-    int i;
-    if (jumlah == 0) {
-        printf("\nBelum ada laporan.\n");
-        return;
+    for (i = 0; i < jumlah; i++) {
+        int k = urut[i];
+        printf("%-6d %-20s %-16s %-11s %s\n",
+               id[k], nama[k], lokasi[k], tanggal[k], namaStatus(status[k]));
     }
-    printf("\n");
-    cetak_header();
-    for (i = 0; i < jumlah; i++)
-        cetak_baris(i);
 }
 
-void tambah_laporan(void) {
+void tambahLaporan(void) {
     if (jumlah == MAX) {
-        printf("\n[!] Data sudah penuh (maksimal %d laporan).\n", MAX);
+        printf("Data penuh (maksimal %d laporan).\n", MAX);
         return;
     }
-
-    printf("\n===== TAMBAH LAPORAN =====\n");
-    while (!baca_teks("Nama barang : ", nama[jumlah], PANJANG))
+    while (!bacaBaris("Nama barang : ", nama[jumlah], PANJANG))
         printf("  [!] Nama tidak boleh kosong.\n");
-    while (!baca_teks("Lokasi      : ", lokasi[jumlah], PANJANG))
+    while (!bacaBaris("Lokasi      : ", lokasi[jumlah], PANJANG))
         printf("  [!] Lokasi tidak boleh kosong.\n");
-    while (!baca_teks("Tanggal (DD-MM-YYYY): ", tanggal[jumlah], 11))
-        printf("  [!] Tanggal tidak boleh kosong.\n");
 
-    status[jumlah] = baca_angka("Jenis (1 = Hilang, 2 = Ditemukan): ", 1, 2);
-    id[jumlah] = ID_AWAL + jumlah;
+    bacaBaris("Tanggal (DD-MM-YYYY): ", tanggal[jumlah], 11);
+    while (!validasiTanggal(tanggal[jumlah])) {
+        printf("  [!] Format salah. Gunakan DD-MM-YYYY.\n");
+        bacaBaris("Tanggal (DD-MM-YYYY): ", tanggal[jumlah], 11);
+    }
+
+    status[jumlah] = bacaAngka("Jenis (1 = Hilang, 2 = Ditemukan): ", 1, 2);
+    id[jumlah] = 1001 + jumlah;
+    printf("Laporan ditambahkan! ID: %d\n", id[jumlah]);
     jumlah++;
-
-    printf("Laporan berhasil ditambahkan! ID: %d\n", id[jumlah - 1]);
 }
 
-/* Linear search berdasarkan ID. Mengembalikan indeks, atau -1 jika tidak ada. */
-int cari_index(int cari) {
+void tampilkanSemua(void) {
+    int urut[MAX], i;
+    if (jumlah == 0) {
+        printf("Belum ada laporan.\n");
+        return;
+    }
+    for (i = 0; i < jumlah; i++) urut[i] = i;
+    cetakTabel(urut);
+}
+
+int cariIndex(int cari) {
     int i;
     for (i = 0; i < jumlah; i++)
-        if (id[i] == cari)
-            return i;
+        if (id[i] == cari) return i;
     return -1;
 }
 
-void cari_laporan(void) {
+void cariLaporan(void) {
     int idx;
-
     if (jumlah == 0) {
-        printf("\nBelum ada data untuk dicari.\n");
+        printf("Belum ada data.\n");
         return;
     }
-
-    idx = cari_index(baca_angka("\nMasukkan ID barang: ", ID_AWAL, ID_AWAL + MAX - 1));
+    idx = cariIndex(bacaAngka("Masukkan ID barang: ", 1001, 1000 + MAX));
     if (idx == -1) {
-        printf("\nBarang dengan ID tersebut tidak ditemukan.\n");
+        printf("Barang tidak ditemukan.\n");
         return;
     }
-
-    printf("\nNama    : %s\n", nama[idx]);
-    printf("Lokasi  : %s\n", lokasi[idx]);
-    printf("Tanggal : %s\n", tanggal[idx]);
-    printf("Status  : %s\n", nama_status(status[idx]));
+    printf("Nama    : %s\nLokasi  : %s\nTanggal : %s\nStatus  : %s\n",
+           nama[idx], lokasi[idx], tanggal[idx], namaStatus(status[idx]));
 }
 
-/* Selection sort berdasarkan nama (A-Z). Dikerjakan pada array indeks
-   supaya data asli tidak ikut berpindah. */
-void urutkan_nama(void) {
-    int urut[MAX];
-    int i, j, min, tmp;
-
+void urutkanNama(void) {
+    int urut[MAX], i, j, min, tmp;
     if (jumlah == 0) {
-        printf("\nBelum ada data untuk diurutkan.\n");
+        printf("Belum ada data.\n");
         return;
     }
-
-    for (i = 0; i < jumlah; i++)
-        urut[i] = i;
-
+    for (i = 0; i < jumlah; i++) urut[i] = i;
     for (i = 0; i < jumlah - 1; i++) {
         min = i;
         for (j = i + 1; j < jumlah; j++)
-            if (strcmp(nama[urut[j]], nama[urut[min]]) < 0)
-                min = j;
-        tmp = urut[i];
-        urut[i] = urut[min];
-        urut[min] = tmp;
+            if (strcmp(nama[urut[j]], nama[urut[min]]) < 0) min = j;
+        tmp = urut[i]; urut[i] = urut[min]; urut[min] = tmp;
     }
-
-    printf("\n===== DIURUTKAN BERDASARKAN NAMA =====\n");
-    cetak_header();
-    for (i = 0; i < jumlah; i++)
-        cetak_baris(urut[i]);
+    cetakTabel(urut);
 }
 
-/* Rekap: jumlah per status dan persentase barang yang sudah dikembalikan */
-void rekap_data(void) {
+void rekapData(void) {
     int i, hilang = 0, ditemukan = 0, kembali = 0;
-
     if (jumlah == 0) {
-        printf("\nBelum ada data untuk direkap.\n");
+        printf("Belum ada data.\n");
         return;
     }
-
     for (i = 0; i < jumlah; i++) {
         if (status[i] == 1)      hilang++;
         else if (status[i] == 2) ditemukan++;
         else                     kembali++;
     }
-
-    printf("\n===== REKAP DATA =====\n");
-    printf("Total laporan      : %d\n", jumlah);
-    printf("Barang hilang      : %d\n", hilang);
-    printf("Barang ditemukan   : %d\n", ditemukan);
-    printf("Sudah dikembalikan : %d\n", kembali);
-    printf("Persentase selesai : %.1f%%\n", kembali * 100.0 / jumlah);
+    printf("Total: %d | Hilang: %d | Ditemukan: %d | Dikembalikan: %d\n",
+           jumlah, hilang, ditemukan, kembali);
+    printf("Persentase selesai: %.1f%%\n", kembali * 100.0 / jumlah);
 }
 
-void tandai_kembali(void) {
+void tandaiKembali(void) {
     int idx;
-
     if (jumlah == 0) {
-        printf("\nBelum ada data barang.\n");
+        printf("Belum ada data.\n");
         return;
     }
-
-    idx = cari_index(baca_angka("\nMasukkan ID barang: ", ID_AWAL, ID_AWAL + MAX - 1));
-    if (idx == -1) {
-        printf("\nID barang tidak ditemukan.\n");
-        return;
+    idx = cariIndex(bacaAngka("Masukkan ID barang: ", 1001, 1000 + MAX));
+    if (idx == -1)
+        printf("ID tidak ditemukan.\n");
+    else if (status[idx] != 2)
+        printf("Barang harus berstatus Ditemukan dulu.\n");
+    else {
+        status[idx] = 3;
+        printf("Status berhasil diubah.\n");
     }
-    if (status[idx] != 2) {
-        printf("\nBarang harus berstatus Ditemukan terlebih dahulu.\n");
-        return;
-    }
-
-    status[idx] = 3;
-    printf("\nStatus berhasil diubah menjadi sudah dikembalikan.\n");
-}
-
-/* ================= MAIN ================= */
-
-int main(void) {
-    int pilihan;
-
-    do {
-        tampilkan_menu();
-        pilihan = baca_angka("Pilih menu (1-7): ", 1, 7);
-
-        switch (pilihan) {
-            case 1: tambah_laporan();  break;
-            case 2: tampilkan_semua(); break;
-            case 3: cari_laporan();    break;
-            case 4: urutkan_nama();    break;
-            case 5: rekap_data();      break;
-            case 6: tandai_kembali();  break;
-            case 7: printf("\nTerima kasih telah menggunakan program!\n"); break;
-        }
-    } while (pilihan != 7);
-
-    return 0;
 }
