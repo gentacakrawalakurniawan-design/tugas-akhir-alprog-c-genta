@@ -7,8 +7,8 @@
 ## Tahap 2 (Rancangan dan progres)
 - **Tanggal:** 1 Desember 2026
 - **Pekerjaan:** Menyusun Usulan masalah, Rancangan, dan flowchart. Rancangan awal menyimpan data sebagai array of struct (Laporan data[MAX]) dengan enum Status.
-- **Kendala/keputusan:** Pada tahap implementasi dipilih array paralel (id, nama, lokasi, tanggal, status) dan bukan array of struct. Alasan pemilihan: [isi alasan]
-- **Perubahan:** Rancangan bagian struct belum disesuaikan dengan array paralel. [isi setelah diperbarui]
+- **Kendala/keputusan:** Pada tahap implementasi dipilih array paralel (id, nama, lokasi, tanggal, status) dan bukan array of struct. Alasan pemilihan: karena pakai array terpisah (id, nama, lokasi, tanggal, status) dengan satu nomor indeks [i] itu lebih gampang diatur pas nyari, ngurutin, sama ngerekap data, serta lebih pas sama materi yang lagi Caca pelajari biar ngerjain tugasnya cepet kelar.
+- **Perubahan:** Rancangan bagian struct belum disesuaikan dengan array paralel. Sekarang udah diperbarui ya: bagian Laporan data[MAX] sama enum Status di rancangan diganti jadi array paralel (id, nama, lokasi, tanggal, status) biar nyambung sama kodingan di src/main.c dan nggak bikin bingung pas diperiksa.
 
 ## Tahap 3 (Pembuatan Versi Non-Final)
 - **Tanggal:** 2 Desember 2026
