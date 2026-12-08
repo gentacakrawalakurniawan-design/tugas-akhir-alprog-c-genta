@@ -43,7 +43,7 @@
 
 ## Tahap 6 (meninjau,memverifikasi dan mengcommit)
 - **Tanggal:** 08 Desember 2026
-- **Perkerjaan:** ## Tahap 6 (meninjau, memverifikasi dan mengcommit)
+- **Perkerjaan:** (meninjau, memverifikasi dan mengcommit)
 - **Tanggal:** 08 Desember 2026
 - **Pekerjaan:** Melakukan peninjauan akhir terhadap implementasi fitur di `main.c` (pelaporan barang, tampilkan semua, cari ID, urutkan nama, rekap data, dan tandai dikembalikan), memeriksa konsistensi isi `rancangan.md` dan `laporan.md`, serta memverifikasi ulang alur eksekusi program.
 - **Kendala/keputusan:** Memastikan tidak ada sisa kode uji coba atau ketidaksesuaian narasi antara dokumentasi dan perilaku program; diputuskan menyimpan hasil final sebagai commit penutup tahap pengembangan/dokumentasi.
