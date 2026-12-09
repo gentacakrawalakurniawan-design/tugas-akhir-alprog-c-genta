@@ -99,3 +99,23 @@ Persentase selesai: 20.0%
 ## Video Presentasi
 
 [Klik di sini untuk menonton video presentasi](https://drive.google.com/file/d/1nODB0YIMlA_Snw2fVi1c_VBf_ZuM2erz/view?usp=drive_link)
+
+## Dokumen Lainnya
+
+- [Usulan Masalah](docs/usulan-masalah.md)
+- [Rancangan Program](docs/rancangan.md)
+- [Laporan Akhir](docs/laporan.md)
+- [Pengujian Program](docs/pengujian.md)
+- [Catatan Proses](docs/catatan-proses.md)
+- [Pernyataan Penggunaan AI](docs/penggunaan-ai.md)
+
+## 11. Video Presentasi
+
+[Video Penjelasan](https://drive.google.com/file/d/1U0fngQhTNicfhWILsMwMzuKNa_MC2y7Z/view?usp=drive_link)
+```[cite: 1]
+
+### Opsi Jika Ingin Menambahkan Link Repositori GitHub di Atasnya
+Kalau ingin menyertakan tautan utama repositori (tinggal ganti `username` dan `nama-repo`):
+
+```markdown
+[Repositori GitHub](https://github.com/username/nama-repo)
