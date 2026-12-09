@@ -135,6 +135,7 @@ int main(void) {
         }
     } while (pilihan != 7);
     return 0;
+}
 ```
 ## 5.Kendala dan upaya
 
