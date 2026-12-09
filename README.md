@@ -108,6 +108,3 @@ Persentase selesai: 20.0%
 - [Pengujian Program](docs/pengujian.md)
 - [Catatan Proses](docs/catatan-proses.md)
 - [Pernyataan Penggunaan AI](docs/penggunaan-ai.md)
-
-```markdown
-[Repositori GitHub](https://github.com/username/nama-repo)
