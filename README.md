@@ -109,8 +109,5 @@ Persentase selesai: 20.0%
 - [Catatan Proses](docs/catatan-proses.md)
 - [Pernyataan Penggunaan AI](docs/penggunaan-ai.md)
 
-### Opsi Jika Ingin Menambahkan Link Repositori GitHub di Atasnya
-Kalau ingin menyertakan tautan utama repositori (tinggal ganti `username` dan `nama-repo`):
-
 ```markdown
 [Repositori GitHub](https://github.com/username/nama-repo)
