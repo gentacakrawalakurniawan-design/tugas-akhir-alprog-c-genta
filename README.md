@@ -109,11 +109,6 @@ Persentase selesai: 20.0%
 - [Catatan Proses](docs/catatan-proses.md)
 - [Pernyataan Penggunaan AI](docs/penggunaan-ai.md)
 
-## 11. Video Presentasi
-
-[Video Penjelasan](https://drive.google.com/file/d/1U0fngQhTNicfhWILsMwMzuKNa_MC2y7Z/view?usp=drive_link)
-```[cite: 1]
-
 ### Opsi Jika Ingin Menambahkan Link Repositori GitHub di Atasnya
 Kalau ingin menyertakan tautan utama repositori (tinggal ganti `username` dan `nama-repo`):
 
